@@ -1,0 +1,21 @@
+name: Compilar LaTeX
+
+on: [push]
+
+jobs:
+  build_latex:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v6
+      - name: Compilar main.tex con LuaLaTeX
+        uses: xu-cheng/latex-action@v4
+        with:
+          root_file: main.tex
+          latexmk_use_lualatex: true
+          extra_system_packages: "font-noto"
+      - name: Subir PDF generado
+        uses: actions/upload-artifact@v7
+        with:
+          name: PDF
+          path: main.pdf
