@@ -49,8 +49,8 @@ In dimensionless units ($m = r_0 = v_0 = 1$):
 Python 3.10+ is recommended. Clone the repository and install the required packages:
 
 ~~~bash
-git clone https://github.com/EzequielG0/charge-monopole-project.git
-cd charge-monopole-project
+git clone https://github.com/EzequielG0/Monopole-Project.git
+cd charge-Monopole-Project
 pip install -r requirements.txt
 ~~~
 
