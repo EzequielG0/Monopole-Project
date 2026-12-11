@@ -1,0 +1,36 @@
+========================================================================
+SIMULATION A: CHARGE IN A FIXED MONOPOLE FIELD (VALIDATION REPORT)
+========================================================================
+Student ID suffix N = 67
+kappa               = 1.1700
+theta_0             = 63.50 deg (1.108284 rad)
+
+--- Analytic Predictions (Part 1) ---
+|L| exact           = 0.8949343616
+|J| exact           = 1.4730266500
+Cone axis n_hat     = [ 0.79428298 -0.         -0.60754798]
+Cone half-angle     = 37.412416 deg
+Closest approach t* = -0.446198 (< 0 => r(t) increases for t >= 0)
+r_min (global)      = 0.894934,  r_min (t >= 0) = 1.000000
+
+--- Conservation & Analytic Checks on t in [0, 15] (DOP853, rtol=1e-12) ---
+max ||v(t)| - v0|          = 2.729e-13
+max |J(t) - J0|            = 3.983e-12
+max ||L(t)| - |L0||        = 1.371e-12  (magnitude IS constant)
+max |L(t) - L0|            = 1.081528  (vector is NOT conserved)
+max |r(t) - r_exact(t)|    = 7.443e-13
+max |theta_c(t) - theta_c| = 5.850e-13 rad
+
+--- Limiting Cases Validation ---
+Limit kappa = 0 (free particle): max |r - (r0 + v0*t)| = 7.640e-15, max |L - L0| = 7.772e-15
+Limit theta_0 = 0 (radial ray) : max |r - (1+t)x_hat|  = 7.105e-15, max |L| = 0.000e+00
+Limit theta_0 = 120 deg (in)   : num r_min = 0.86602540 (exact 0.86602540) at t = 0.5000 (exact 0.5000)
+
+--- Tolerance Convergence Study (t in [0, 15]) ---
+      rtol |  RK45 max|dJ|  RK45 max|dv|   nfev | DOP853 max|dJ| DOP853 max|dv|   nfev
+----------------------------------------------------------------------------------------
+   1.0e-04 |     1.726e-04     1.581e-05     62 |      7.572e-06      8.987e-07    137
+   1.0e-06 |     7.488e-06     4.912e-07    110 |      2.442e-07      2.876e-08    167
+   1.0e-08 |     2.094e-07     7.283e-09    236 |      8.535e-09      9.106e-10    242
+   1.0e-10 |     3.972e-09     8.335e-11    554 |      2.165e-10      1.883e-11    377
+   1.0e-12 |     5.076e-11     8.589e-13   1334 |      3.983e-12      2.729e-13    617
