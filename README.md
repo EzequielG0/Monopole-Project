@@ -8,7 +8,7 @@
 
 This repository contains the compiled final report, Python numerical referee scripts, generated figures, validation logs, and AI disclosure documentation for the individual Electromagnetic Theory project on the static and dynamical charge-monopole system:
 
-1. **Part 1 — Theory:** Derivation of the static electromagnetic field angular momentum $\vec{L}_{\text{field}} = -g\hat{d}$ (independent of separation $d$), the exact finite-sphere cutoff difference $+\frac{2}{3}g(d/R)\hat{z}$, Dirac's quantization condition, Poincaré cone dynamics, and the optional extension proving vanishing field linear momentum ($\vec{P}_{\text{field}} = \vec{0}$) and origin-shift invariance.
+1. **Part 1 — Theory:** Derivation of the static electromagnetic field angular momentum $`\vec{L}_{\text{field}} = -g\hat{d}`$ (independent of separation $`d`$), the exact finite-sphere cutoff difference $`+\frac{2}{3}g(d/R)\hat{z}`$, Dirac's quantization condition, Poincaré cone dynamics, and the optional extension proving vanishing field linear momentum ($`\vec{P}_{\text{field}} = \vec{0}`$) and origin-shift invariance.
 2. **Part 2 — Numerical Referee:** Two self-contained Python scripts validating every theoretical prediction through conservation checks, analytic limiting cases, and multi-parameter convergence studies.
 3. **Part 3 — LLM Evaluation:** Adversarial testing of two freely available LLMs (`Claude Haiku 5.5 Low Effort` and `ChatGPT Free GPT-6`) across 30 independent runs (two physics traps and one sycophancy test), audited quantitatively against Parts 1 and 2.
 
@@ -45,7 +45,7 @@ In dimensionless units ($m = r_0 = v_0 = 1$):
 Python 3.10+ is recommended. Clone the repository and install the required packages:
 
 ```bash
-git clone [https://github.com/EzequielG0/Monopole-Project.git](https://github.com/EzequielG0/Monopole-Project.git)
+git clone https://github.com/EzequielG0/Monopole-Project.git
 cd Monopole-Project
 pip install -r requirements.txt
 ```
@@ -70,7 +70,7 @@ python sim_a_trajectory.py > results-sim_a.txt
 python sim_b_field_integral.py
 ```
 
-This script performs the full 3D cylindrical verification (confirming $L_x = L_y = 0$, $L_z/g = -1$, $\vec{P}_{\text{field}} = \vec{0}$, and origin-shift invariance), sweeps the separation $d \in [0.1, 10]$ using fixed-scale trigonometric compactification, runs convergence studies over Gauss-Legendre panel resolution $N$, outer spherical cutoff $R$ (matching the exact $\frac{2}{3}d/R$ law), and axial core excision $\delta$ (matching $O((\delta/d)^2)$), and automatically writes regenerated 300 dpi figures into `./figures/` (`sim_b_d_independence.png` and `sim_b_convergence.png`).
+This script performs the full 3D cylindrical verification (confirming $L_x = L_y = 0$, $L_z/g = -1$, $\vec{P}_{\text{field}} = \vec{0}$, and origin-shift invariance), sweeps the separation $d \in [0.1, 10]$ using fixed-scale trigonometric compactification, runs convergence studies over Gauss-Legendre panel resolution $N$, outer spherical cutoff $R$ (matching the exact $\frac{2}{3}d/R$ law), and axial core excision $\delta$ (matching $`O((\delta/d)^2)`$), and automatically writes regenerated 300 dpi figures into `./figures/` (`sim_b_d_independence.png` and `sim_b_convergence.png`).
 
 To also save the full terminal output:
 
