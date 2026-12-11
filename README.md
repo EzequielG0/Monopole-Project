@@ -56,7 +56,7 @@ pip install -r requirements.txt
 python sim_a_trajectory.py
 ```
 
-This script integrates the dimensionless equations of motion with `scipy.integrate.solve_ivp` (`RK45` and `DOP853`), prints the analytic predictions, conservation diagnostics, three limiting-case checks ($\kappa = 0$, $\theta_0 = 0$, and incoming $\theta_0 = 120^\circ$), and the tolerance convergence table (`rtol` from $10^{-4}$ to $10^{-12}$), and automatically writes regenerated 300 dpi figures into a local `figures/` directory (`sim_a_3d_cone.png`, `sim_a_conservation.png`, and `sim_a_convergence.png`).
+This script integrates the dimensionless equations of motion with `scipy.integrate.solve_ivp` (`RK45` and `DOP853`), prints the analytic predictions, conservation diagnostics, three limiting-case checks ($\kappa = 0$, $\theta_0 = 0$, and incoming $\theta_0 = 120^\circ$), and the tolerance convergence table (`rtol` from $10^{-4}$ to $10^{-12}$), and automatically writes regenerated 300 dpi figures into a local `figures/` directory (`sim_a_3d_cone.png`, `sim_a_conservation.png`, and `sim_a_convergence.png`; pre-generated copies are included at the repository root).
 
 To also save the full terminal output:
 
@@ -70,13 +70,29 @@ python sim_a_trajectory.py > results-sim_a.txt
 python sim_b_field_integral.py
 ```
 
-This script performs the full 3D cylindrical verification (confirming $L_x = L_y = 0$, $L_z/g = -1$, $\vec{P}_{\text{field}} = \vec{0}$, and origin-shift invariance), sweeps the separation $d \in [0.1, 10]$ using fixed-scale trigonometric compactification, runs convergence studies over Gauss-Legendre panel resolution $N$, outer spherical cutoff $R$ (matching the exact $\frac{2}{3}d/R$ law), and axial core excision $\delta$ (matching $`O((\delta/d)^2)`$), and automatically writes regenerated 300 dpi figures into `./figures/` (`sim_b_d_independence.png` and `sim_b_convergence.png`).
+This script performs the full 3D cylindrical verification (confirming $L_x = L_y = 0$, $L_z/g = -1$, $\vec{P}_{\text{field}} = \vec{0}$, and origin-shift invariance), sweeps the separation $d \in [0.1, 10]$ using fixed-scale trigonometric compactification, runs convergence studies over Gauss-Legendre panel resolution $N$, outer spherical cutoff $R$ (matching the exact $\frac{2}{3}d/R$ law), and axial core excision $\delta$ (matching $`O((\delta/d)^2)`$), and automatically writes regenerated 300 dpi figures into a local `figures/` directory (`sim_b_d_independence.png` and `sim_b_convergence.png`; pre-generated copies are included at the repository root).
 
 To also save the full terminal output:
 
 ```bash
 python sim_b_field_integral.py > results-sim_b.txt
 ```
+
+## Key Figures
+
+### Simulation A — Trajectory in a Fixed Monopole Field
+
+![3D trajectory on the Poincaré cone](sim_a_3d_cone.png)
+
+![Angular momentum precession vs. conserved invariants](sim_a_conservation.png)
+
+![RK45 vs. DOP853 tolerance convergence](sim_a_convergence.png)
+
+### Simulation B — Static Field Angular Momentum Integral
+
+![Separation d-independence and integrand density map](sim_b_d_independence.png)
+
+![Convergence over N, outer cutoff R, and axial core excision delta](sim_b_convergence.png)
 
 ## Final Report & AI Usage Disclosure
 
